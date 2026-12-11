@@ -1,0 +1,167 @@
+
+
+========== STEP 0: RUN INFO ==========
+Student / team : Ayush Kumar
+Document       : novalink_router_manual_scanned.pdf
+Python version : 3.12.16
+Libraries      : pymupdf==2.2, pytesseract==0.3.13, sentence-transformers==6.3.0, chromadb==1.5.9, rank-bm25==0.2.2
+OCR engine     : Tesseract 5.5.5
+LLM used       : Ollama (llama3.2:latest)
+Run started    : 2026-12-11 15:34:02
+
+
+========== STEP 1: LOAD & EXTRACT (IMAGE TO TEXT) ==========
+File: novalink_router_manual_scanned.pdf
+Pages loaded: 5
+Page | Text layer chars | Images | OCR chars | Method
+1    | 0                | 1      | 1062      | OCR (Tesseract, 300 dpi)
+2    | 0                | 1      | 909       | OCR (Tesseract, 300 dpi)
+3    | 0                | 1      | 1047      | OCR (Tesseract, 300 dpi)
+4    | 0                | 1      | 1057      | OCR (Tesseract, 300 dpi)
+5    | 0                | 1      | 876       | OCR (Tesseract, 300 dpi)
+Total characters: 4951
+
+
+========== STEP 2: CLEAN ==========
+Characters before cleaning: 4951
+Characters after cleaning : 4193
+Method                      | Count
+Whitespace Removal          | 43
+Header and Footer Removal   | 10
+Page Number Removal         | 5
+Duplicate Text Removal      | 1
+Text Normalization          | 4
+--- Sample BEFORE (page 1, first 300 characters) ---
+NovaLink AX3000 Dual-Band Wi-Fi Router | User Manual v2.1
+
+1. What is in the Box
+
+The box contains the NovaLink AX3000 router, a 12 V power adapter, one
+Ethernet cable and a quick start card. The default Wi-Fi name and password are
+printed on the label at the bottom of the router.
+
+2. Setting Up the
+--- Sample AFTER (page 1, first 300 characters) ---
+1. What is in the Box
+
+The box contains the NovaLink AX3000 router, a 12 V power adapter, one Ethernet cable and a quick start card. The default Wi-Fi name and password are printed on the label at the bottom of the router.
+
+2. Setting Up the Router
+
+Connect the internet cable from your service provi
+
+
+========== STEP 3: CHUNK (SEMANTIC) ==========
+Method: Semantic Chunking (split where similarity between neighbouring sentences drops)
+Parameters: model=all-MiniLM-L6-v2, similarity_threshold=0.3, min_chars=120, max_chars=700, never across pages
+Number of chunks: 14
+Chunk length (characters): min 150 | avg 297 | max 545
+--- Sample chunk 1 ---
+id: p1_c00 | metadata: page 1
+1. What is in the Box: The box contains the NovaLink AX3000 router, a 12 V power adapter, one Ethernet cable and a quick start card. The default Wi-Fi name and password are printed on the label at the bottom of the router.
+--- Sample chunk 2 ---
+id: p1_c01 | metadata: page 1
+2. Setting Up the Router: Connect the internet cable from your service provider to the blue WAN port on the back of the router. Then plug in the power adapter and press the power button. Setup is complete when the Internet LED on the front turns solid white, which normally takes about two minutes.
+
+
+========== STEP 4: EMBED ==========
+Model: sentence-transformers/all-MiniLM-L6-v2 (SBERT)
+Embedding dimension: 384
+Vectors created: 14
+Time taken: 0.06 s
+
+
+========== STEP 5: VECTOR STORE ==========
+Store: ChromaDB
+Collection / index name: novalink_manual
+Vectors stored: 14
+Distance metric: cosine
+
+
+========== STEP 6: RETRIEVE (HYBRID SEARCH) ==========
+Question: My internet stops working at the same time every night. What is wrong?
+Rank | Chunk id | Page | Dense rank | BM25 rank | RRF score
+1    | p3_c01   | 3    | 1          | 1         | 0.0328
+2    | p5_c00   | 5    | 4          | 2         | 0.0318
+3    | p2_c00   | 2    | 3          | 6         | 0.0310
+----------
+Question: Can I give my guests Wi-Fi without them seeing my own devices?
+Rank | Chunk id | Page | Dense rank | BM25 rank | RRF score
+1    | p4_c01   | 4    | 1          | 1         | 0.0328
+2    | p3_c03   | 3    | 2          | 5         | 0.0315
+3    | p3_c02   | 3    | 5          | 2         | 0.0315
+----------
+Question: How do I set up a VPN server on this router?
+Rank | Chunk id | Page | Dense rank | BM25 rank | RRF score
+1    | p1_c01   | 1    | 1          | 6         | 0.0315
+2    | p1_c00   | 1    | 3          | 4         | 0.0315
+3    | p2_c00   | 2    | 4          | 3         | 0.0315
+
+
+========== STEP 7: ANSWERS ==========
+Q1: My internet stops working at the same time every night. What is wrong?
+A1: Check if the Wi-Fi Schedule feature is turned on. If it is, it may be switching off Wi-Fi at set hours, causing the internet to stop working. [page 3]
+Sources: p3_c01, p5_c00, p2_c00
+Refused: NO (top score 0.55, threshold 0.35)
+----------
+Q2: Can I give my guests Wi-Fi without them seeing my own devices?
+A2: Yes, you can give your guests Wi-Fi without them seeing your own devices by turning on the Guest Network and setting a separate password. This feature allows visitors to access the internet without being connected to your main network. [page 4]
+Sources: p4_c01, p3_c03, p3_c02
+Refused: NO (top score 0.50, threshold 0.35)
+----------
+Q3 (out of scope): How do I set up a VPN server on this router?
+A3: I couldn't find this in the document.
+Sources: p1_c01, p1_c00, p2_c00
+Refused: YES (top score 0.42, threshold 0.35)
+----------
+
+
+========== STEP 8: EVALUATION (K = 3) ==========
+Pipeline: Naive RAG
+ID  | Hit@3 | RR   | Correctness | Faithfulness | Refused
+Q1  | 1     | 1.00 | 0.67        | 0.50         | no
+Q2  | 1     | 1.00 | 0.67        | 1.00         | no
+Q3  | 1     | 1.00 | 1.00        | 1.00         | no
+Q4  | 1     | 1.00 | 1.00        | 1.00         | no
+Q5  | 1     | 1.00 | 0.50        | 1.00         | no
+Q6  | 1     | 1.00 | 0.00        | 1.00         | no
+Q7  | 1     | 1.00 | 1.00        | 1.00         | no
+Q8  | 1     | 1.00 | 0.33        | 1.00         | no
+Q9  | 1     | 1.00 | 1.00        | 1.00         | no
+Q10 | 1     | 1.00 | 1.00        | 0.50         | no
+Q11 | 1     | 1.00 | 1.00        | 1.00         | no
+Q12 | 1     | 1.00 | 1.00        | 1.00         | no
+X1  | -     | -    | -           | -            | yes
+X2  | -     | -    | -           | -            | yes
+X3  | -     | -    | -           | -            | yes
+X4  | -     | -    | -           | -            | yes
+
+Pipeline: Required (Hybrid)
+ID  | Hit@3 | RR   | Correctness | Faithfulness | Refused
+Q1  | 1     | 1.00 | 0.67        | 0.50         | no
+Q2  | 1     | 1.00 | 0.67        | 1.00         | no
+Q3  | 1     | 1.00 | 1.00        | 1.00         | no
+Q4  | 1     | 1.00 | 1.00        | 1.00         | no
+Q5  | 1     | 1.00 | 0.50        | 1.00         | no
+Q6  | 1     | 1.00 | 0.00        | 1.00         | no
+Q7  | 1     | 1.00 | 1.00        | 1.00         | no
+Q8  | 1     | 1.00 | 0.33        | 1.00         | no
+Q9  | 1     | 1.00 | 1.00        | 1.00         | no
+Q10 | 1     | 1.00 | 1.00        | 0.50         | no
+Q11 | 1     | 0.50 | 1.00        | 1.00         | no
+Q12 | 1     | 1.00 | 1.00        | 1.00         | no
+X1  | -     | -    | -           | -            | yes
+X2  | -     | -    | -           | -            | yes
+X3  | -     | -    | -           | -            | yes
+X4  | -     | -    | -           | -            | yes
+
+---------- SUMMARY ----------
+Pipeline           | Hit@3 | MRR  | Correctness | Faithfulness | Refusal rate
+Naive RAG          | 1.00  | 1.00 | 0.76        | 0.92         | 1.00 (4 of 4)
+Required (Hybrid)  | 1.00  | 0.96 | 0.76        | 0.92         | 1.00 (4 of 4)
+Wrongly refused in-scope questions: Naive 0 | Required 0
+Average time per question: Naive 4.97 s | Required 4.43 s
+Saved per-question results to results.csv
+
+
+========== RUN COMPLETE: 200.2 s ==========

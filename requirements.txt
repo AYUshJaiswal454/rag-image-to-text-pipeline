@@ -1,0 +1,9 @@
+pymupdf
+pytesseract
+pillow
+numpy
+python-dotenv
+rank-bm25
+sentence-transformers>=3.0
+chromadb>=1.0
+# optional, only if you use Gemini:  pip install google-genai

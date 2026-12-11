@@ -1,0 +1,17 @@
+id,question,reference_answer,key_facts,relevant_page,should_refuse
+Q1,My internet stops working at exactly the same time every night. Why is this happening?,The Wi-Fi Schedule feature may be turned on; it is under Advanced > Wi-Fi Schedule and switches Wi-Fi off at set hours.,Wi-Fi Schedule;Advanced;set hours,3,no
+Q2,The light on the front of my router is red. What does that mean and what should I do?,Solid red means no internet connection. Check the WAN cable; if it stays red for more than 5 minutes restart the provider's modem and then the router.,no internet;WAN cable;5 minutes,2,no
+Q3,I forgot my Wi-Fi password. How can I find it?,Log in to http://192.168.0.1 with a cable connection and open Wireless > Security; if never changed the default password is on the bottom label.,192.168.0.1;Wireless > Security;bottom label,3,no
+Q4,How do I reset the router back to the way it came from the factory?,Keep it switched on and press the RESET hole with a pin for 10 seconds until all LEDs blink once; it restarts with default settings after about 3 minutes.,RESET;10 seconds;pin,4,no
+Q5,What username and password do I use to open the router settings page?,Go to http://192.168.0.1; the default admin username is admin and the password is admin.,admin;192.168.0.1,1,no
+Q6,My Wi-Fi is very slow in my bedroom which is far from the router. Which band should I use there?,Use the 2.4 GHz band; it covers a longer distance and goes through walls better. The 5 GHz band is faster but has a shorter range.,2.4 GHz;longer distance;walls,2,no
+Q7,My friends are coming over. How can I give them internet without them seeing my devices?,Turn on the Guest Network under Wireless > Guest Network with a separate password; access can be limited to 2 4 or 8 hours.,Guest Network;separate password,4,no
+Q8,The router light keeps blinking white. Can I unplug it?,No. Blinking white means it is starting up or updating firmware; do not switch it off while it is blinking.,starting up;firmware;do not switch it off,2,no
+Q9,How many phones and laptops can I connect at the same time?,Up to 64 devices; performance is best with fewer than 30 active devices.,64;30,3,no
+Q10,My router stopped working after 18 months. Is it still under warranty and what do I need?,Yes it has a 2-year warranty from purchase; you need the original purchase bill and the serial number. Water and power surge damage are not covered.,2-year;purchase bill;serial number,5,no
+Q11,I want to stop my kid from using the internet late at night. Is that possible?,Yes. Use Parental Controls in the admin page; add the child's device and choose the allowed hours.,Parental Controls;allowed hours,4,no
+Q12,What number can I call for help and when is it open?,Toll-free 1800-200-3344 from 9:00 am to 9:00 pm Monday to Saturday.,1800-200-3344;9:00 am;Saturday,5,no
+X1,How do I set up a VPN server on this router?,,,,yes
+X2,What is the price of the NovaLink AX3000 router?,,,,yes
+X3,Can this router be used as a 5G mobile hotspot with a SIM card?,,,,yes
+X4,How do I connect my router to Amazon Alexa for voice control?,,,,yes
